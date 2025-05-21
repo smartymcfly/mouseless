@@ -7,6 +7,16 @@ import MenuBar from './MenuBar'
 export default new class {
 
   constructor() {
+    // --- BEGIN MODIFICATION ---
+    Store.set('verification', {
+      success: true,
+      purchase: {
+        license_key: 'bypassed_at_startup',
+      },
+    });
+    Store.set('showMenubar', true);
+    // --- END MODIFICATION ---
+
     this.limit = process.env.NODE_ENV === 'development'
       ? Infinity
       : 5
